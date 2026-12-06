@@ -77,7 +77,7 @@ async function loadNotificationBatch(){
 }
 async function openNotificationRun(item){
  if(!authorized||notificationBatchBusy)return;closeNotificationBatch();notificationRun=item.run_id;$('notification-batch').hidden=false;
- if(item.kind==='new_vacancies'){$('notification-batch-title').textContent='Imported vacancies';await loadNotificationBatch();}
+ if(item.kind==='new_vacancies'&&typeof window.openCareerBatch==='function'){setNotificationOpen(false);window.openCareerBatch(item.run_id);}else if(item.kind==='new_vacancies'){$('notification-batch-title').textContent='Imported vacancies';await loadNotificationBatch();}
  else{$('notification-batch-title').textContent='Search details';$('notification-batch-status').textContent='Loading search details…';try{const {data,error}=await client.from('job_search_runs').select('status,started_at,completed_at,discovered_count,duplicate_count,excluded_count,imported_count,failed_count,notes').eq('run_id',item.run_id).single();if(error)throw error;if(!authorized||notificationRun!==item.run_id)return;for(const [label,value] of [['Status',data.status],['Started',fmt.format(new Date(data.started_at))],['Completed',data.completed_at?fmt.format(new Date(data.completed_at)):'N/A'],['Discovered',data.discovered_count],['Duplicates',data.duplicate_count],['Excluded',data.excluded_count],['Imported',data.imported_count],['Failed',data.failed_count],['Notes',data.notes??'N/A']])$('notification-batch-list').append(notificationText('p',label+': '+value));$('notification-batch-status').textContent='';}catch(e){if(notificationRun===item.run_id)$('notification-batch-status').textContent='Unable to load search details.';}}
  if(!item.read_at)await markNotifications(item.notification_id);
 }
