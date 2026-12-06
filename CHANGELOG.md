@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 — permanent change-event automation (backend only, 2026-12-06)
+- Corrected premature release alert: GitHub Pages deployment run 80 succeeded and the live public manifest returned V0.3.5; publication alert accepted by both registered push services. Private scheduled release watcher checks future public manifest and dashboard agreement and deduplicates release alerts.
+- Added immediate notification-insert dispatch wakeup, durable minute fallback, automatic GitHub main-branch commit monitor with paginated checkpoint/catch-up and migration-ledger monitor. First actual schema migration and Git commit events were automatically recorded and accepted by both devices, without manual alert creation.
+- Added authenticated GitHub Actions push-event receiver, restricted to signed OIDC tokens for the exact repository ID, main branch and named workflow. GitHub workflow submits commit event; polling fallback uses the same dedupe key. No repository secrets or paid service required. Direct workflow delivery is pending first-run verification.
+- New automatic events generate separate persistent alerts; the existing website version remains 0.3.5 because this correction changes backend automation, not the frontend. No claim of instant delivery or monitoring every internal event; user device display and next actual new-version monitor path still require verification.
+
 ## 0.3.5 — Automatic development and update notifications
 - Added per-notification/device delivery outbox, service-only claim RPC, secret-protected Edge Function and conditional one-minute pg_cron dispatch using pg_net. New website notifications automatically enqueue for registered devices; manual push tests excluded to avoid double sends. Max four attempts, backoff and notification tags; push service acceptance is not proof of device display. No private vacancy details on lock screen.
 - Backfilled the five V0.3.4 development alerts; first live server dispatch returned HTTP 200 with 10/10 accepted, zero failures or write errors. Device receipt still to be confirmed. Existing service worker retained with new event-specific titles and stable notification tags. Older workers may display generic titles until updated.
