@@ -25,7 +25,7 @@ Updated: 2026-12-06. This public repository document records product requirement
 
 ## Implementation milestones
 - V0.3.0 database foundation: implemented and SQL-tested; production table empty.
-- Website V0.2.6 notification center foundation: in development; native push delivery pending.
+- Website V0.2.6 notification center foundation: committed and database-tested; live browser verification and native push delivery pending.
 - V0.3.1 dashboard/navigation/detail interfaces: pending; retain notification bell.
 - V0.3.2 search/filter/review updates: pending.
 - V0.3.3 scheduled job search integration, enrichment, duplicate handling and run reporting: pending.
