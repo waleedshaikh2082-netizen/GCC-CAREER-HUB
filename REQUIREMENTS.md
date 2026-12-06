@@ -13,12 +13,24 @@ Updated: 2026-12-06. This public repository document records product requirement
 - Preserve branding, existing repository, hosted URL, owner-only auth and RLS, persistent login, password recovery, automatic update detection. Visual design can be refined later. No fictional production vacancies or counters.
 - Scheduled search integration: discover, screen against authorized Master CV, verify, deduplicate, enrich with official company LinkedIn and public recruitment contacts, insert and report verified counts. Do not report unattended operation as working before an end-to-end scheduled run is verified.
 
+## Approved notification and mobile requirements
+- Brand the assistant as Ali AI throughout the platform.
+- Permanent header notification bell with unread count, history stored in Supabase, synchronized read/unread state, individual read and mark-all-read controls.
+- One consolidated vacancy notification per completed scheduled search with successfully imported new vacancies; no vacancy alert on zero imports. Separate failure/partial-failure alerts, no duplicate notifications, and links to the actual batch of jobs when importer associations are implemented.
+- Website notification center is the primary channel for routine recruitment updates once reliable delivery is verified; do not disable existing ChatGPT alerts before that verification.
+- Installable PWA with standard Web Push for Windows and iPhone Home Screen web apps (supported OS/browser and user permission required); deliver with website closed where platform permits. Store device subscriptions privately, allow revocation, honor notification preferences and prevent duplicate delivery.
+- Notifications for relevant opportunities, deadlines, follow-ups, interviews, software updates and daily briefing as later modules become available. Group vacancy alerts per search by default. Privacy-conscious lock-screen contents.
+- No paid services or paid plan upgrades without explicit approval; use existing free-tier limits, stop or degrade safely if limits are reached. Desktop/embedded AI experiments deferred; existing website remains primary.
+- Notification delivery must be tested on actual laptop and iPhone before reporting working. Push permissions and device setup are required.
+
 ## Implementation milestones
 - V0.3.0 database foundation: implemented and SQL-tested; production table empty.
-- V0.3.1 dashboard/navigation/detail interfaces: pending.
+- Website V0.2.6 notification center foundation: in development; native push delivery pending.
+- V0.3.1 dashboard/navigation/detail interfaces: pending; retain notification bell.
 - V0.3.2 search/filter/review updates: pending.
 - V0.3.3 scheduled job search integration, enrichment, duplicate handling and run reporting: pending.
-- V0.3.4 end-to-end tests and corrections: pending.
+- V0.3.4 PWA, laptop/iPhone push delivery, end-to-end tests and corrections: pending.
+- V0.3.5 Notification preferences and cross-device verification: pending.
 
 ## Implementation decisions to verify
 - Private transactional counters, protected by server-only grants. Optional metadata SQL NULL; description provenance field. Country-specific canonical URL, optional dedupe key and employer reference uniqueness. Additional-source table supports cross-platform linking; matching logic still required.
