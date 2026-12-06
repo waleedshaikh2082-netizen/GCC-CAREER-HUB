@@ -1,0 +1,20 @@
+name: Notify Career Hub of code changes
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send signed commit event
+        env:
+          COMMIT_SUBJECT: ${{ github.event.head_commit.message }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          token="$(curl -fsS --retry 2 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=careerhub-commit-notifier" | jq -er .value)"
+          jq -nc --arg subject "$(printf '%s' "$COMMIT_SUBJECT" | head -c 240)" '{subject:$subject}' | curl -fsS --retry 2 --max-time 25 -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data-binary @- 'https://csvfdarcrivtswmcqqpb.supabase.co/functions/v1/careerhub-commit-event'
