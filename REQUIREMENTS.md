@@ -36,13 +36,20 @@ Updated: 2026-12-06. This public repository document records product requirement
 - Push service acceptance is not device delivery; Windows and iPhone manual test receipt, receipt with the website closed, and notification-click navigation were confirmed by the user on 2026-12-06. Test-only delivery initially; future importer must connect automatic sends, retry/deduplication and notification preferences. No paid services.
 - Advanced vacancy filtering refinements deferred to a later release.
 
+## Approved comprehensive search expansion
+- Continuously discover public recruitment sources across all six GCC countries with equal priority; include employer career pages and ATS, international and local job portals, agencies, public social channels, government, universities, associations, fairs and classifieds. Search English and Arabic, including lesser-known sources. No claim of internet-wide completeness, no bypass of access controls, no paid service.
+- Maintain persistent Company Directory and Source Coverage Monitor, including individual source-country checks and failures. Country codes are target search scopes, not verified operations. Do not mark a source checked from mere discovery. Known unchecked/overdue/restricted sources must be visible, not silently dropped.
+- Initial retry policy: daily after successful source-country check and six hours after unsuccessful/partial check, subject to schedule and limits; rotating oldest due sources with equal country allocation. These are proposed defaults, not verified execution cadence.
+- Keep original vacancy identity, source links, and review states; importer requires a running batch, verified recent active vacancy and evidence-based eligibility. Exact duplicates link sources; ambiguous matches must be held for review, not automatically merged or imported. No fabricated data.
+- Every meaningful completed development change creates a deduplicated in-website system notification. Manual push verified; automatic vacancy push is separate.
+
 ## Implementation milestones
 - V0.3.0 database foundation: implemented and SQL-tested; production table empty.
 - Website V0.2.6 notification center foundation: committed and database-tested; live browser verification and native push delivery pending.
 - V0.3.1 dashboard/navigation/detail interfaces: implemented and committed; SQL and JS predicate tests passed; live browser verification pending.
 - V0.3.2 PWA and manual Web Push tests: implemented and committed; manual native push delivery and notification-click navigation on Windows and iPhone user-verified on 2026-12-06; delivery with website closed also confirmed. Advanced vacancy refinements deferred.
 - V0.3.3 iPhone/PWA icon compatibility hotfix: PNG icons added; actual device rendering pending.
-- V0.3.4 scheduled job search integration, enrichment, duplicate handling and run reporting: pending.
+- V0.3.4 initial company/source registry, country-specific due queue, tested transactional verified import, directory and coverage monitor: committed; browser checks and scheduled live-search integration pending. Initial seed 16 sources / 11 employers, not marked checked.
 - V0.3.5 automatic laptop/iPhone vacancy push delivery, retries/deduplication and end-to-end tests: pending.
 - V0.3.6 Notification preferences and cross-device verification: pending.
 
