@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.3 — iPhone and PWA icon compatibility hotfix
+- User acceptance testing (2026-12-06): all four manual notification checks passed — iPhone receipt, Windows desktop receipt, receipt with website closed, and clicking the notification opens GCC Career Hub. User-confirmed results; automated vacancy-triggered push and retry/deduplication remain pending.
 - Rasterized the existing gold helmet SVG to opaque PNG icons (180, 192 and 512 pixels); verified Git blob hashes match the generated PNGs.
 - Dedicated 180px apple-touch-icon on dashboard, login and recovery pages; 192/512 PNGs in manifest and PNG notification icon. Existing SVG retained. No auth, database or delivery logic changed.
 - Three-part version number retained for existing update detection; later milestones renumbered. iOS Home Screen icon rendering requires user verification; reinstall may be necessary.
