@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4 — Comprehensive search foundation
+- Additive company directory, source registry and country-specific audit tables with owner-only SELECT, service-only writes; security-invoker due queue. Seeded 16 discovered sources and 11 employers, 61 source-country targets; all unchecked. Official links identified through public research; no private user information committed.
+- Service-only verified-vacancy importer validates active/eligible candidate, verification freshness, deadline and active run; serializes trusted import calls, matches exact canonical URL / employer reference / dedupe key and linked sources, holds ambiguous company/title/location matches. Rolled-back tests confirmed import, duplicate link, ambiguous hold, counter preservation and blocked browser import/anonymous registry read.
+- Company Directory and Source Coverage interface use live database, filter by country/outcome, show due queue and real checked counts. Existing workspace/auth/PWA preserved. JS syntax checked; live browser testing pending. Initial default 24-hour successful-check interval and 6-hour unsuccessful retry; not yet scheduled.
+- New system notification per completed development stage. No test or real vacancies imported in this foundation release; automated execution and device push for vacancy alerts remain pending.
+
 ## 0.3.3 — iPhone and PWA icon compatibility hotfix
 - User acceptance testing (2026-12-06): all four manual notification checks passed — iPhone receipt, Windows desktop receipt, receipt with website closed, and clicking the notification opens GCC Career Hub. User-confirmed results; automated vacancy-triggered push and retry/deduplication remain pending.
 - Rasterized the existing gold helmet SVG to opaque PNG icons (180, 192 and 512 pixels); verified Git blob hashes match the generated PNGs.
