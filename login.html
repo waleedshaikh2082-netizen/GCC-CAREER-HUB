@@ -11,9 +11,9 @@
 <form class="card" id="login" method="post" aria-label="Workspace sign in">
 <label for="email">Email address</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg><input type="email" id="email" autocomplete="username" placeholder="Enter your email address" required disabled></div>
 <label for="password">Password</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="password" autocomplete="current-password" placeholder="Enter your password" required disabled><button id="toggle" type="button" aria-label="Show password" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<button id="submit" class="access" type="submit" disabled>Access Workspace</button><p class="message" id="message" role="status" aria-live="polite">Connecting to authentication…</p><span class="forgot">Password recovery is not configured yet.</span>
+<button id="submit" class="access" type="submit" disabled>Access Workspace</button><p class="message" id="message" role="status" aria-live="polite">Connecting to authentication…</p><a class="forgot" style="color:var(--gold)" href="reset.html">Forgot password?</a>
 </form>
-<footer><p>Private &amp; Secure · Authorized Access Only</p><p>GCC CAREER HUB | V0.2.0</p></footer>
+<footer><p>Private &amp; Secure · Authorized Access Only</p><p>GCC CAREER HUB | V0.2.1</p></footer>
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
