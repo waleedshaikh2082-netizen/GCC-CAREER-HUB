@@ -33,14 +33,14 @@ Updated: 2026-12-06. This public repository document records product requirement
 ## PWA and device push milestone
 - Bring forward native notification testing as V0.3.2. Existing website URL and auth remain; installable manifest, gold helmet icon and scoped service worker without authenticated/offline caching.
 - Device registration requires authenticated workspace owner, explicit browser permission and supported push endpoint; private server key generated and stored only server-side. Test to all registered devices, one test per minute, max ten registered devices. Generic lock-screen content; no vacancy/contact details. Device disable removes subscription. Explicit logout attempts revocation.
-- Push service acceptance is not device delivery; actual Windows and iPhone receipt remains to verify. Test-only delivery initially; future importer must connect automatic sends, retry/deduplication and notification preferences. No paid services.
+- Push service acceptance is not device delivery; Windows and iPhone manual test receipt, receipt with the website closed, and notification-click navigation were confirmed by the user on 2026-12-06. Test-only delivery initially; future importer must connect automatic sends, retry/deduplication and notification preferences. No paid services.
 - Advanced vacancy filtering refinements deferred to a later release.
 
 ## Implementation milestones
 - V0.3.0 database foundation: implemented and SQL-tested; production table empty.
 - Website V0.2.6 notification center foundation: committed and database-tested; live browser verification and native push delivery pending.
 - V0.3.1 dashboard/navigation/detail interfaces: implemented and committed; SQL and JS predicate tests passed; live browser verification pending.
-- V0.3.2 PWA and manual Web Push tests: implemented and committed; actual installation, authenticated registration and device receipt pending. Advanced vacancy refinements deferred.
+- V0.3.2 PWA and manual Web Push tests: implemented and committed; manual native push delivery and notification-click navigation on Windows and iPhone user-verified on 2026-12-06; delivery with website closed also confirmed. Advanced vacancy refinements deferred.
 - V0.3.3 iPhone/PWA icon compatibility hotfix: PNG icons added; actual device rendering pending.
 - V0.3.4 scheduled job search integration, enrichment, duplicate handling and run reporting: pending.
 - V0.3.5 automatic laptop/iPhone vacancy push delivery, retries/deduplication and end-to-end tests: pending.
