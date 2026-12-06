@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — live dashboard and four-level navigation
+- Replaced test-only frontend with real authorized vacancy/search-run data; original test table retained. New modular workspace-v031.js and workspace-v031.css. Existing notification centre, authentication, logout, password recovery and version polling preserved.
+- Default dashboard, frozen welcome-back briefing, real import/country counts, pending/backlog queue, completed run history, Ali AI activity report, recorded deadlines within seven days, Resume Work. No fake data or inferred schedule. Missing/failed reads labeled.
+- Collapsible four-level sidebar for all six categories, full-row toggle, country names only, nonzero country branches, job titles, counts, hover white, breadcrumbs, table/card views, ID search, full details, explicit status save, basic My Applications list, notification batch deep link. Future modules reserved.
+- Applied additive careerhub_v031_activity_briefing migration, atomic security-invoker activity function and 30-minute inactivity interval. SQL owner/unauthorized access and stable briefing tests passed; rollback. JS syntax and ten queue/briefing/batch predicate tests passed. Live browser/deployment and authenticated API integration remain to verify.
+- Expired queue strictly expired + not_applied; closed not inferred expired, applied jobs remain in My Applications, history retained. No paid service activated.
+- Unattended importer, device push, scoring, follow-up/interview tracking and full productivity history pending.
+
 ## Website 0.2.6 — notification foundation (database 0.3.0 retained)
 - Added notification bell, exact unread count, paginated history, individual/mark-all read actions, 60-second visible-page refresh, and linked import-batch/search details. Header now uses Ali AI.
 - Applied careerhub_notification_foundation migration; notifications are owner-only under RLS, client updates limited to read_at. Vacancy import_run_id links actual batch rows; terminal search-run trigger generates one vacancy alert per run when linked imports exist and separate error alert for failures/mismatches.
