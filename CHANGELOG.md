@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5 — Automatic development and update notifications
+- Added per-notification/device delivery outbox, service-only claim RPC, secret-protected Edge Function and conditional one-minute pg_cron dispatch using pg_net. New website notifications automatically enqueue for registered devices; manual push tests excluded to avoid double sends. Max four attempts, backoff and notification tags; push service acceptance is not proof of device display. No private vacancy details on lock screen.
+- Backfilled the five V0.3.4 development alerts; first live server dispatch returned HTTP 200 with 10/10 accepted, zero failures or write errors. Device receipt still to be confirmed. Existing service worker retained with new event-specific titles and stable notification tags. Older workers may display generic titles until updated.
+- Every completed development stage and each release gets a saved system alert; explicit release announcement is part of the release procedure. Publication can lag the Git commit. Automatic search execution remains unconnected. No paid service activated; existing free-tier usage limits apply.
+
 ## 0.3.4 — Comprehensive search foundation
 - Additive company directory, source registry and country-specific audit tables with owner-only SELECT, service-only writes; security-invoker due queue. Seeded 16 discovered sources and 11 employers, 61 source-country targets; all unchecked. Official links identified through public research; no private user information committed.
 - Service-only verified-vacancy importer validates active/eligible candidate, verification freshness, deadline and active run; serializes trusted import calls, matches exact canonical URL / employer reference / dedupe key and linked sources, holds ambiguous company/title/location matches. Rolled-back tests confirmed import, duplicate link, ambiguous hold, counter preservation and blocked browser import/anonymous registry read.
