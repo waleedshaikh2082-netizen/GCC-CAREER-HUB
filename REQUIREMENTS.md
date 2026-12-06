@@ -13,6 +13,13 @@ Updated: 2026-12-06. This public repository document records product requirement
 - Preserve branding, existing repository, hosted URL, owner-only auth and RLS, persistent login, password recovery, automatic update detection. Visual design can be refined later. No fictional production vacancies or counters.
 - Scheduled search integration: discover, screen against authorized Master CV, verify, deduplicate, enrich with official company LinkedIn and public recruitment contacts, insert and report verified counts. Do not report unattended operation as working before an end-to-end scheduled run is verified.
 
+## Approved V0.3.1 navigation and dashboard
+- Sidebar: collapsible and remembered; four levels Job Vacancies → review category → country name → exact individual job title. All categories use the same hierarchy. No redundant All Vacancies submenu; parent row displays its entire scope and toggles expansion when clicked anywhere. Multiple branches may stay open. Countries with zero records in that category hidden. Right-aligned counts, country names only (no flags/country codes), 24px progressive indentation on desktop, responsive smaller spacing, subtle tree lines, long titles wrap. Stable job IDs remain internal and visible in vacancy detail; titles have ID tooltips to distinguish duplicates.
+- Entire menu row toggles branch; gold selected/new queue text, white hover text/icons/counts, 150ms transition. Clickable breadcrumbs navigate to ancestor without toggling branch. Card and table views, country filter, global exact/partial case-insensitive Job ID search, full vacancy details and safe original-source links.
+- Expired Vacancies strictly means vacancy_status=expired and application_status=not_applied. Exclude expired/closed and applied jobs from active review queues, retain original review status and history; all imported records still accessible via Job Vacancies. Applied jobs remain in My Applications regardless of availability. Closed does not automatically mean expired.
+- Real data only, no connection-test records in dashboard. New import counts are based on import timestamps within frozen absence period; country and summary clicks use identical filters. Previous backlog is pending before absence, total pending is live new/under_review of non-expired/non-closed unapplied vacancies. First briefing includes imports through first cutoff. 30-minute inactivity threshold with server time; touch on meaningful actions, not passive refresh, no logout. Multiple tabs share atomic briefing interval. Search report uses terminal runs completed in briefing interval; scheduled connection not implied by empty runs.
+- Deadline card uses recorded closing dates within seven days, excluding applied and expired/closed vacancies. High-priority scoring, follow-ups, interviews, detailed productivity history, and schedule ETA depend on later modules. Unimplemented modules are clearly reserved. Existing auth, recovery, notification and update systems preserved.
+
 ## Approved notification and mobile requirements
 - Brand the assistant as Ali AI throughout the platform.
 - Permanent header notification bell with unread count, history stored in Supabase, synchronized read/unread state, individual read and mark-all-read controls.
@@ -26,8 +33,8 @@ Updated: 2026-12-06. This public repository document records product requirement
 ## Implementation milestones
 - V0.3.0 database foundation: implemented and SQL-tested; production table empty.
 - Website V0.2.6 notification center foundation: committed and database-tested; live browser verification and native push delivery pending.
-- V0.3.1 dashboard/navigation/detail interfaces: pending; retain notification bell.
-- V0.3.2 search/filter/review updates: pending.
+- V0.3.1 dashboard/navigation/detail interfaces: implemented and committed; SQL and JS predicate tests passed; live browser verification pending.
+- V0.3.2 advanced search/filter/review refinements: basic ID search, country filter and explicit status save implemented in V0.3.1; browser tests and refinements pending.
 - V0.3.3 scheduled job search integration, enrichment, duplicate handling and run reporting: pending.
 - V0.3.4 PWA, laptop/iPhone push delivery, end-to-end tests and corrections: pending.
 - V0.3.5 Notification preferences and cross-device verification: pending.
@@ -35,6 +42,6 @@ Updated: 2026-12-06. This public repository document records product requirement
 ## Implementation decisions to verify
 - Private transactional counters, protected by server-only grants. Optional metadata SQL NULL; description provenance field. Country-specific canonical URL, optional dedupe key and employer reference uniqueness. Additional-source table supports cross-platform linking; matching logic still required.
 - Review and application statuses editable by authorized browser; other vacancy fields are trusted-server-only. Existing access check reused. No client-side secret keys.
-- Activity table has last meaningful activity plus briefing interval; inactivity threshold and briefing acknowledgement behavior will be defined with UI. No inactivity logout.
+- Activity table has last meaningful activity plus briefing interval; 30-minute meaningful inactivity threshold with atomic server-time briefing implemented; no separate acknowledgement control. No inactivity logout.
 - Match scoring method, exact search cadence/coverage and handling of ambiguous multiple-country postings require further design.
 - Public source code must never contain account credentials, private CVs, actual candidate records or secrets.
