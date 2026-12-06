@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — PWA and manual device push test
+- Manifest, SVG helmet icon, scoped network-only service worker (no private data cached), notification click handling and explicit device opt-in/disable/test controls in existing notification centre. iPhone Home Screen installation required for Web Push.
+- Additive push migration: private keypair and service-only device/limit tables. Deployed careerhub-push Edge Function V1; validates user JWT and owner authorization inside handler, allowlists vendor HTTPS endpoints, disallows redirects, uses pinned npm libraries, returns only public VAPID key. Private key generated server-side on first key request. Generic notification content and one-minute test rate limit, ten-device cap. Delivery acceptance is not proof of receipt.
+- SQL tests passed: rate limit, authenticated/anonymous device denial and authenticated key/limit RPC denial; rolled back. No registered devices or generated keys at test time. RLS-without-policy advisor notices intentional for service-only tables; existing leaked-password warning unchanged.
+- Frontend JavaScript syntax checked; deployment and actual authenticated Edge Function runtime, registration, browser install and push reception not yet verified. SVG icon rendering on iPhone not verified. Explicit logout attempts device revocation; cross-device logout/revocation not fully tested. No scheduled delivery yet, no paid service.
+
 ## 0.3.1 — live dashboard and four-level navigation
 - Replaced test-only frontend with real authorized vacancy/search-run data; original test table retained. New modular workspace-v031.js and workspace-v031.css. Existing notification centre, authentication, logout, password recovery and version polling preserved.
 - Default dashboard, frozen welcome-back briefing, real import/country counts, pending/backlog queue, completed run history, Ali AI activity report, recorded deadlines within seven days, Resume Work. No fake data or inferred schedule. Missing/failed reads labeled.
