@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3 — iPhone and PWA icon compatibility hotfix
+- Rasterized the existing gold helmet SVG to opaque PNG icons (180, 192 and 512 pixels); verified Git blob hashes match the generated PNGs.
+- Dedicated 180px apple-touch-icon on dashboard, login and recovery pages; 192/512 PNGs in manifest and PNG notification icon. Existing SVG retained. No auth, database or delivery logic changed.
+- Three-part version number retained for existing update detection; later milestones renumbered. iOS Home Screen icon rendering requires user verification; reinstall may be necessary.
+
 ## 0.3.2 — PWA and manual device push test
 - Manifest, SVG helmet icon, scoped network-only service worker (no private data cached), notification click handling and explicit device opt-in/disable/test controls in existing notification centre. iPhone Home Screen installation required for Web Push.
 - Additive push migration: private keypair and service-only device/limit tables. Deployed careerhub-push Edge Function V1; validates user JWT and owner authorization inside handler, allowlists vendor HTTPS endpoints, disallows redirects, uses pinned npm libraries, returns only public VAPID key. Private key generated server-side on first key request. Generic notification content and one-minute test rate limit, ten-device cap. Delivery acceptance is not proof of receipt.

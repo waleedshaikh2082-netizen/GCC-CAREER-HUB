@@ -41,9 +41,10 @@ Updated: 2026-12-06. This public repository document records product requirement
 - Website V0.2.6 notification center foundation: committed and database-tested; live browser verification and native push delivery pending.
 - V0.3.1 dashboard/navigation/detail interfaces: implemented and committed; SQL and JS predicate tests passed; live browser verification pending.
 - V0.3.2 PWA and manual Web Push tests: implemented and committed; actual installation, authenticated registration and device receipt pending. Advanced vacancy refinements deferred.
-- V0.3.3 scheduled job search integration, enrichment, duplicate handling and run reporting: pending.
-- V0.3.4 automatic laptop/iPhone vacancy push delivery, retries/deduplication and end-to-end tests: pending.
-- V0.3.5 Notification preferences and cross-device verification: pending.
+- V0.3.3 iPhone/PWA icon compatibility hotfix: PNG icons added; actual device rendering pending.
+- V0.3.4 scheduled job search integration, enrichment, duplicate handling and run reporting: pending.
+- V0.3.5 automatic laptop/iPhone vacancy push delivery, retries/deduplication and end-to-end tests: pending.
+- V0.3.6 Notification preferences and cross-device verification: pending.
 
 ## Implementation decisions to verify
 - Private transactional counters, protected by server-only grants. Optional metadata SQL NULL; description provenance field. Country-specific canonical URL, optional dedupe key and employer reference uniqueness. Additional-source table supports cross-platform linking; matching logic still required.

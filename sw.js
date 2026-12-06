@@ -5,7 +5,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>{
  let payload={};try{payload=e.data?.json()||{}}catch{}
  const title=payload.title==='Ali AI — Test notification'?payload.title:'GCC Career Hub';
- e.waitUntil(self.registration.showNotification(title,{body:title==='Ali AI — Test notification'?'GCC Career Hub device notification test. Open the app to view your workspace.':'A new workspace update is available.',icon:new URL('app-icon.svg',self.registration.scope).href,data:{url:new URL('./?notifications=1',self.registration.scope).href}}));
+ e.waitUntil(self.registration.showNotification(title,{body:title==='Ali AI — Test notification'?'GCC Career Hub device notification test. Open the app to view your workspace.':'A new workspace update is available.',icon:new URL('icon-192.png',self.registration.scope).href,data:{url:new URL('./?notifications=1',self.registration.scope).href}}));
 });
 self.addEventListener('notificationclick',e=>{
  e.notification.close();
