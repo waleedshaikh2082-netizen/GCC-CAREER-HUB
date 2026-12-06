@@ -41,7 +41,7 @@ Updated: 2026-12-06. This public repository document records product requirement
 - Maintain persistent Company Directory and Source Coverage Monitor, including individual source-country checks and failures. Country codes are target search scopes, not verified operations. Do not mark a source checked from mere discovery. Known unchecked/overdue/restricted sources must be visible, not silently dropped.
 - Initial retry policy: daily after successful source-country check and six hours after unsuccessful/partial check, subject to schedule and limits; rotating oldest due sources with equal country allocation. These are proposed defaults, not verified execution cadence.
 - Keep original vacancy identity, source links, and review states; importer requires a running batch, verified recent active vacancy and evidence-based eligibility. Exact duplicates link sources; ambiguous matches must be held for review, not automatically merged or imported. No fabricated data.
-- Every meaningful completed development change creates a deduplicated in-website system notification. Manual push verified; automatic vacancy push is separate.
+- Every meaningful completed development change creates a deduplicated in-website system notification and automatic device push; every released website version also gets a distinct update-available alert. A release is announced after the version manifest is committed; GitHub Pages publication may lag. Do not alert for internal draft edits or failed attempts as completed changes.
 
 ## Implementation milestones
 - V0.3.0 database foundation: implemented and SQL-tested; production table empty.
@@ -50,7 +50,7 @@ Updated: 2026-12-06. This public repository document records product requirement
 - V0.3.2 PWA and manual Web Push tests: implemented and committed; manual native push delivery and notification-click navigation on Windows and iPhone user-verified on 2026-12-06; delivery with website closed also confirmed. Advanced vacancy refinements deferred.
 - V0.3.3 iPhone/PWA icon compatibility hotfix: PNG icons added; actual device rendering pending.
 - V0.3.4 initial company/source registry, country-specific due queue, tested transactional verified import, directory and coverage monitor: committed; browser checks and scheduled live-search integration pending. Initial seed 16 sources / 11 employers, not marked checked.
-- V0.3.5 automatic laptop/iPhone vacancy push delivery, retries/deduplication and end-to-end tests: pending.
+- V0.3.5 automatic device push dispatch, per-device outbox, bounded retries and distinct update alerts: deployed; initial five development alerts accepted by both registered devices (10/10), actual receipt awaiting confirmation. Scheduled job search integration remains pending.
 - V0.3.6 Notification preferences and cross-device verification: pending.
 
 ## Implementation decisions to verify
