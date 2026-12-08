@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "policy": "One active development milestone at a time, across manual and scheduled sessions. This is the authoritative execution queue; REQUIREMENTS.md remains the scope and CHANGELOG.md records release evidence.",
+  "active_claim": null,
+  "items": [
+    {
+      "id": "CH-036-VERIFY",
+      "target_version": "0.3.6",
+      "title": "Verify search reliability and recovery",
+      "state": "pending",
+      "checkpoint": "Implementation and publication previously recorded; complete outstanding recovery compatibility, publication and security verification only. Do not rebuild V0.3.6.",
+      "evidence": []
+    },
+    {
+      "id": "CH-037",
+      "target_version": "0.3.7",
+      "title": "Advanced Company Directory",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-038",
+      "target_version": "0.3.8",
+      "title": "Recruitment Contacts",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-039",
+      "target_version": "0.3.9",
+      "title": "Advanced Source Coverage Monitor",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-040",
+      "target_version": "0.4.0",
+      "title": "Complete Job Search Monitor",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-041",
+      "target_version": "0.4.1",
+      "title": "My Applications",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-042",
+      "target_version": "0.4.2",
+      "title": "Document Centre",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-043",
+      "target_version": "0.4.3",
+      "title": "CV and cover letter tailoring",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-044",
+      "target_version": "0.4.4",
+      "title": "Analytics and notification preferences",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    },
+    {
+      "id": "CH-050",
+      "target_version": "0.5.0",
+      "title": "Integrated Ali AI",
+      "state": "pending",
+      "checkpoint": null,
+      "evidence": []
+    }
+  ],
+  "rules": [
+    "Read this file, current main, changelog, published release evidence and live migration state before every claim or resume. Reconcile any work completed early or outside the scheduled run before selecting another item. Do not infer completion from a version number or a scheduled time alone.",
+    "Use GitHub file SHA compare-and-swap (update_file with the freshly fetched SHA, or an equivalent expected-head atomic commit) to claim one item before any development writes. Set active_claim to a unique session/claim ID, item ID, owner kind, claim time and last checkpoint. Mark only that item in_progress. If the compare-and-swap fails, stop and refetch; never overwrite another claim. Apply the same protocol in manual chat and scheduled sessions.",
+    "Do not start another milestone while a claim is active. An active claim belongs to its original session; another session may resume it only when the original session is confirmed ended and actual repository, database, test and publication evidence has been reconciled. Age alone does not authorize takeover. Do not recreate migrations or reapply commits that already landed.",
+    "Keep work incremental with expected-head checks and compatible migrations. Persist checkpoints and verified evidence as work progresses. If an invocation ends midway, record a resumable checkpoint and clear the claim only when no development writer from that session remains active. A lost or interrupted claim requires safe reconciliation before reclaiming.",
+    "States: pending, in_progress, awaiting_publication, blocked, completed. Awaiting_publication means implementation is saved; verify publication rather than rebuilding. A blocked item retains the reason and checkpoint; resolve it before dependent work. Do not begin a different milestone concurrently or skip unresolved dependencies.",
+    "Mark completed only with evidence that the approved item is actually implemented, tested and published where applicable; record relevant commits, tests, migration identifiers and publication verification, plus remaining acceptance limitations. Clear active_claim as part of the same queue update. Completed items are permanently excluded from future scheduling, including items finished early. Never reset a completed item to pending; a genuine follow-up or regression gets a new unique ID with a reference to its predecessor.",
+    "Immediately claim the next eligible unfinished item in the same execution if available time and safe access permit. The hourly recurring trigger is a resume opportunity, not a fixed feature appointment. Do not cancel the recurring developer merely because one item is completed early, and do not create overlapping per-feature schedules. If a future separate one-off task for exactly the completed item exists, verify its identity and cancel only that task.",
+    "No artificial waiting; do not bypass deployment, tests, security, concurrency or owner approvals to accelerate. No paid services or destructive work. No private candidate information or secrets in this public queue. Keep automatic notification deduplication and the separate recruitment operation intact."
+  ]
+}
