@@ -67,3 +67,23 @@ Updated: 2026-12-08. This public repository document records product requirement
 - Activity table has last meaningful activity plus briefing interval; 30-minute meaningful inactivity threshold with atomic server-time briefing implemented; no separate acknowledgement control. No inactivity logout.
 - Match scoring method, exact search cadence/coverage and handling of ambiguous multiple-country postings require further design.
 - Public source code must never contain account credentials, private CVs, actual candidate records or secrets.
+
+
+## Autonomous platform development — owner authorization (2026-12-08)
+- The owner authorizes Ali AI to independently complete GCC Career Hub from A–Z, including routine technical, architectural and design decisions, incremental implementation, testing, proactive maintenance and releases. Preserve this repository, Supabase project, existing website, data, authentication, RLS, notification infrastructure and recruitment operations. Maintain this requirements register, roadmap and changelog. No paid service, subscription upgrade, destructive change, credential disclosure, external application/outreach or material change of agreed objectives without explicit owner approval. Request involvement only for genuine authorization, access or physical-device testing blockers.
+- Each development iteration first verifies current main, published manifest/dashboard, live schema, current migration and recruitment health, outstanding test results and previous deployment. Do not assume prior releases succeeded. Work on one bounded milestone at a time; avoid overlapping writers; use expected-head compare-and-swap, compatible migrations, safe rollback plans, owner-only security, tests and independent publication verification. Do not create separate repositories or databases. Never commit private candidate information, credentials or CV files to the public repository. No fake production records.
+- Development notifications remain automatic for commits, recorded migrations and verified published releases; no duplicate manual release announcements. Distinguish push-service acceptance from device receipt. Verify actual outcomes before declaring completion. Stop and report access, quota, security, test or deployment blockers; do not bypass safeguards. No automatic modifications to the separate recruitment task or its schedule unless needed for a compatible approved platform change; preserve existing alerts until end-to-end validation.
+- Scheduled development is an additional execution mechanism, not proof of successful unattended development. Confirm its first real run and tool access before declaring it operational. Avoid simultaneous manual and scheduled releases; inspect in-progress deployments and defer if another writer is active.
+
+## Remaining development roadmap
+1. Verify V0.3.6 recovery and scheduled recruitment compatibility, notification publication, and security checks; resolve any release blocker before advancing.
+2. V0.3.7 Advanced Company Directory: verified links, search/filter, country/industry, linked sources and vacancies, honest coverage.
+3. V0.3.8 Recruitment Contacts: publicly available professional contacts, provenance, deduplication and safe contact links; no external outreach.
+4. V0.3.9 Advanced Source Coverage Monitor: due queues, checks, access restrictions, retry visibility and country allocation.
+5. V0.4.0 Complete Job Search Monitor: run health, per-country results, held candidates, auditable outcomes and actual scheduling information where available.
+6. V0.4.1 My Applications: status, history, follow-up, interviews and deadlines.
+7. V0.4.2 Document Centre: private owner-only documents; authoritative project Master CV and cover letter template; no public candidate files.
+8. V0.4.3 CV and cover letter tailoring: editable Word output, preserve authoritative format and facts, no invented achievements, user controls applications.
+9. V0.4.4 Analytics and notification preferences: actual metrics, synchronized preferences, delivery and reliability checks.
+10. V0.5.0 Integrated Ali AI: evaluate feasible secure, no-extra-cost integration; do not claim embedded model/API access without verification or buy services without approval.
+Version numbers are proposed sequencing, not a promise of completion. Safety fixes take precedence; record any necessary adjustments.
