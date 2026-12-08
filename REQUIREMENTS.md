@@ -1,5 +1,5 @@
 # GCC Career Hub — requirements register
-Updated: 2026-12-06. This public repository document records product requirements only, not personal details, credentials or candidate records.
+Updated: 2026-12-08. This public repository document records product requirements only, not personal details, credentials or candidate records.
 
 ## Approved requirements
 - Six GCC countries covered equally, no city-dependent references.
@@ -51,7 +51,15 @@ Updated: 2026-12-06. This public repository document records product requirement
 - V0.3.3 iPhone/PWA icon compatibility hotfix: PNG icons added; actual device rendering pending.
 - V0.3.4 initial company/source registry, country-specific due queue, tested transactional verified import, directory and coverage monitor: committed; browser checks and scheduled live-search integration pending. Initial seed 16 sources / 11 employers, not marked checked.
 - V0.3.5 automatic device push dispatch, per-device outbox, bounded retries and distinct update alerts: deployed; initial five development alerts accepted by both registered devices (10/10), actual receipt awaiting confirmation. Scheduled job search integration remains pending.
-- V0.3.6 Notification preferences and cross-device verification: pending.
+- V0.3.6 Search Reliability & Automatic Recovery: one running batch at a time, explicit heartbeat, transactional activity tracking, recovery after two hours of inactivity checked every five minutes, actual import reconciliation and honest partial-coverage reporting. Search monitor uses recorded source checks; no invented search schedule ETA. Existing hourly automation continues; future run verification and browser acceptance pending. Notification preferences remain planned.
+
+## V0.3.6 search reliability operating contract
+- Before starting, query the existing active batch. Never insert a second running batch or reopen a terminal batch. If a fresh run is active, do not interfere; report and defer. If interrupted, use the existing server recovery policy and start a new run only once no running batch remains.
+- Use public.heartbeat_search_run(run_id) during real progress, including long research phases, and stop if it returns false. A committed vacancy import or source check also renews the lease. No heartbeat merely to keep an abandoned run alive.
+- Use the existing verified-vacancy importer and record source checks before closing the batch. Late writes to closed runs are rejected. Finish only the active run you own, accurately reporting screened/duplicate/excluded/failed counts and actual persisted imports. Never guess missing totals.
+- Automatic recovery every five minutes after two hours of recorded inactivity: retain committed vacancies and checks, close partial when durable work exists or failed when none exists, mark screening counts incomplete, issue distinct recovery and actual import alerts. Preserve original batch identity and avoid re-import.
+- Fully completed, partial coverage, failed and interrupted/recovered runs are distinguished in the monitor; show actual persisted vacancy totals, recorded source checks, countries with checks, unclassified balance only for reconciled counts. Do not equate partial coverage with infrastructure failure. Retry and source due rules remain unchanged.
+- All previous database data, authorization, push outbox, schedule and repository remain in place.
 
 ## Implementation decisions to verify
 - Private transactional counters, protected by server-only grants. Optional metadata SQL NULL; description provenance field. Country-specific canonical URL, optional dedupe key and employer reference uniqueness. Additional-source table supports cross-platform linking; matching logic still required.

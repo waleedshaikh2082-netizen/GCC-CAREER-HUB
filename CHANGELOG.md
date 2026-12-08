@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.6 — Search Reliability & Automatic Recovery
+- Hourly recruitment task is enabled and has populated live data. Initial verification: 103 companies, 159 sources, 239 source-country targets, 417 source checks, 14 persisted vacancies and 25 run records; 24 partial and one stale running batch.
+- Added run heartbeat, unique active batch guard, terminal-run protection and actual imported-count reconciliation. New owner-only security-invoker health view and automatic five-minute recovery after two hours of inactivity. Partial coverage and actual failures/recovery produce distinct alerts.
+- Recovered the old running batch with three committed vacancies and no recorded source checks. All 14 vacancies preserved; screening totals marked incomplete. Recovery and 3-vacancy batch alerts accepted by both registered device services.
+- Rollback tests: one-running-run constraint, heartbeat, reconciliation, terminal rejection, partial alert classification, no recovery of fresh batch, anon denial. No persistent test records or consumed vacancy IDs.
+- Updated real dashboard and search monitor with persisted imports, checks, last activity, recovery status, incomplete totals and finished search history. Existing auth, review, directory, notifications and PWA retained. JS syntax checked; live browser acceptance and next scheduled run with new safeguards pending. No paid service.
+
 ## 0.3.5 — permanent change-event automation (backend only, 2026-12-06)
 - Corrected premature release alert: GitHub Pages deployment run 80 succeeded and the live public manifest returned V0.3.5; publication alert accepted by both registered push services. Private scheduled release watcher checks future public manifest and dashboard agreement and deduplicates release alerts.
 - Added immediate notification-insert dispatch wakeup, durable minute fallback, automatic GitHub main-branch commit monitor with paginated checkpoint/catch-up and migration-ledger monitor. First actual schema migration and Git commit events were automatically recorded and accepted by both devices, without manual alert creation.
